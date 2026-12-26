@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17643b">
+<title>بوابة نتائج الطلاب</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f3f8f4;
+  color: #222;
+}
+
+header {
+  background: linear-gradient(135deg,#145c35,#2b9657);
+  color: white;
+  padding: 30px 15px;
+  text-align: center;
+  border-radius: 0 0 25px 25px;
+}
+
+header h1 {
+  margin: 0 0 10px;
+  font-size: 26px;
+}
+
+header p {
+  margin: 6px;
+  font-size: 14px;
+}
+
+.container {
+  width: 92%;
+  max-width: 650px;
+  margin: 20px auto;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.055);
+}
+
+h2 {
+  color: #17643b;
+  font-size: 19px;
+  margin-top: 0;
+}
+
+.notice {
+  background: #fff8df;
+  border: 1px solid #eadb9e;
+  color: #705b20;
+  border-radius: 12px;
+  padding: 13px;
+  margin: 18px auto;
+  width: 92%;
+  max-width: 650px;
+  font-size: 13px;
+  line-height: 1.9;
+  text-align: center;
+}
+
+label {
+  display: block;
+  margin: 15px 0 8px;
+  font-weight: bold;
+}
+
+input,select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbdccc;
+  border-radius: 10px;
+  background: white;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: #21834a;
+  color: white;
+  border: none;
+  border-radius: 11px;
+  font-size: 17px;
+  font-weight: bold;
+  margin-top: 18px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .7;
+  cursor: wait;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.error {
+  color: #b3261e;
+  text-align: center;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.student-name {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #17643b;
+  line-height: 1.7;
+  margin: 12px 0;
+}
+
+.school {
+  text-align: center;
+  color: #555;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.info div {
+  background: #f0f7f1;
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.info strong {
+  display: block;
+  color: #17643b;
+  margin-bottom: 7px;
+}
+
+.circle-area {
+  text-align: center;
+  padding: 15px 0;
+}
+
+.progress-circle {
+  width: 190px;
+  height: 190px;
+  display: block;
+  margin: auto;
+  transform: rotate(-90deg);
+}
+
+.circle-track {
+  fill: none;
+  stroke: #d9f0df;
+  stroke-width: 12;
+}
+
+.circle-progress {
+  fill: none;
+  stroke: #259653;
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s ease;
+}
+
+.circle-text {
+  font-size: 28px;
+  font-weight: bold;
+  fill: #111;
+}
+
+.circle-subtext {
+  font-size: 13px;
+  fill: #333;
+}
+
+.total {
+  text-align: center;
+  font-size: 19px;
+  font-weight: bold;
+  color: #17643b;
+  margin-top: 10px;
+}
+
+.result-status {
+  background: #e6f5e9;
+  color: #17643b;
+  border-radius: 12px;
+  padding: 13px;
+  text-align: center;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+th {
+  background: #e7f4e9;
+  color: #145c35;
+}
+
+th,td {
+  padding: 12px 6px;
+  text-align: center;
+  border-bottom: 1px solid #e5eee6;
+}
+
+.section-title {
+  margin-top: 25px;
+}
+
+.small-note {
+  color: #777;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.loader {
+  width: 48px;
+  height: 48px;
+  border: 5px solid #d9f0df;
+  border-top-color: #21834a;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  margin: 18px auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-box {
+  text-align: center;
+  color: #17643b;
+  padding: 22px;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.9;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>بوابة نتائج الطلاب</h1>
+  <p>نتائج الطلاب للعام الدراسي 2026-2027</p>
+  <p>خدمة الاستعلام عن النتائج الدراسية</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>الاستعلام عن النتيجة</h2>
+
+    <label for="seat">رقم الجلوس</label>
+    <input id="seat" type="text"
+      inputmode="numeric"
+      placeholder="أدخل رقم الجلوس">
+
+    <label for="grade">الصف الدراسي</label>
+    <select id="grade">
+      <option value="">اختر الصف الدراسي</option>
+      <option>أولى ثانوي</option>
+      <option>تانية ثانوي</option>
+      <option>تالتة ثانوي</option>
+      <option>تالتة إعدادي</option>
+    </select>
+
+    <button id="searchButton" onclick="showResult()">
+      استعلام عن النتيجة
+    </button>
+
+    <div id="error" class="error"></div>
+  </div>
+
+  <div id="loading" class="card loading-box hidden">
+    <div class="loader"></div>
+    جارٍ البحث عن النتيجة...
+    <p class="small-note">يرجى الانتظار قليلاً</p>
+  </div>
+
+  <div id="result" class="hidden">
+
+    <div class="card">
+      <h2 style="text-align:center">نتيجة الطالب</h2>
+
+      <div class="student-name" id="studentName"></div>
+
+      <div class="school">
+        مدرسة د/يحي المشد التجريبية المتميزة
+        <br>
+        الإدارة التعليمية: إدارة تعليمية تجريبية
+      </div>
+
+      <div class="info">
+        <div>
+          <strong>رقم الجلوس</strong>
+          <span id="seatResult"></span>
+        </div>
+
+        <div>
+          <strong>الصف الدراسي</strong>
+          <span id="gradeResult"></span>
+        </div>
+
+        <div>
+          <strong>العام الدراسي</strong>
+          2026-2027
+        </div>
+
+        <div>
+          <strong>الفصل الدراسي</strong>
+          الترم الأول
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="text-align:center">النسبة المئوية</h2>
+
+      <div class="circle-area">
+        <svg class="progress-circle" viewBox="0 0 180 180">
+          <circle class="circle-track"
+            cx="90" cy="90" r="80"/>
+
+          <circle id="circleProgress"
+            class="circle-progress"
+            cx="90" cy="90" r="80"
+            stroke-dasharray="502.65"
+            stroke-dashoffset="502.65"/>
+
+          <text id="circleText"
+            class="circle-text"
+            x="90" y="86"
+            text-anchor="middle"
+            transform="rotate(90 90 90)">0%</text>
+
+          <text class="circle-subtext"
+            x="90" y="108"
+            text-anchor="middle"
+            transform="rotate(90 90 90)">من 100%</text>
+        </svg>
+
+        <div class="total" id="totalText"></div>
+      </div>
+
+      <div class="result-status" id="status"></div>
+    </div>
+
+    <div class="card">
+      <h2>المواد المضافة للمجموع</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>المادة</th>
+            <th>الدرجة</th>
+            <th>النهاية العظمى</th>
+          </tr>
+        </thead>
+        <tbody id="mainSubjects"></tbody>
+      </table>
+
+      <div class="total" id="mainTotal"></div>
+
+      <h2 class="section-title">
+        المواد غير المضافة للمجموع
+      </h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>المادة</th>
+            <th>الدرجة</th>
+            <th>النهاية العظمى</th>
+          </tr>
+        </thead>
+        <tbody id="otherSubjects"></tbody>
+      </table>
+
+      <p class="small-note">
+        المواد غير المضافة للمجموع لا تدخل في حساب
+        المجموع الأساسي أو النسبة المئوية.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+   بوابة نتائج الطلاب - مشروع تابع لوزارة التربيه و التعليم
+  <br>
+  البيانات المعروضة رسمية.
+  <br>
+  © 2026
+</footer>
+
+<script>
+
+const students = [
+  {
+    seat: "2011",
+    grade: "تالتة إعدادي",
+    name: "أحمد محمد حسني حسين محمد",
+
+    main: [
+      {name:"اللغة العربية",mark:38,max:40},
+      {name:"اللغة الإنجليزية",mark:30,max:30},
+      {name:"الرياضيات",mark:29,max:30},
+      {name:"العلوم",mark:19,max:20},
+      {name:"الدراسات الاجتماعية",mark:19,max:20}
+    ],
+
+    other: [
+      {name:"الكمبيوتر وتكنولوجيا المعلومات",mark:19,max:20},
+      {name:"التربية الفنية",mark:20,max:20},
+      {name:"التربية الدينية",mark:18,max:20}
+    ]
+  }
+];
+
+let searching = false;
+
+async function showResult() {
+
+  if (searching) return;
+
+  const seat = document.getElementById("seat").value.trim();
+  const grade = document.getElementById("grade").value;
+  const error = document.getElementById("error");
+  const result = document.getElementById("result");
+  const loading = document.getElementById("loading");
+  const button = document.getElementById("searchButton");
+
+  error.textContent = "";
+  result.classList.add("hidden");
+  loading.classList.add("hidden");
+
+  if (!seat || !grade) {
+    error.textContent =
+      "من فضلك أدخل رقم الجلوس واختر الصف الدراسي.";
+    return;
+  }
+
+  const student = students.find(s =>
+    s.seat === seat && s.grade === grade
+  );
+
+  if (!student) {
+    error.textContent =
+      "رقم الجلوس غير موجود في بيانات هذا المشروع.";
+    return;
+  }
+
+  searching = true;
+  button.disabled = true;
+  button.textContent = "جارٍ البحث...";
+  loading.classList.remove("hidden");
+
+  await new Promise(resolve =>
+    setTimeout(resolve, 2000)
+  );
+
+  const mainTotal = student.main.reduce(
+    (sum, subject) => sum + subject.mark, 0
+  );
+
+  const maxTotal = student.main.reduce(
+    (sum, subject) => sum + subject.max, 0
+  );
+
+  const percentage = mainTotal / maxTotal * 100;
+
+  const passed = student.main.every(
+    subject => subject.mark >= subject.max * 0.5
+  );
+
+  document.getElementById("studentName").textContent =
+    student.name;
+
+  document.getElementById("seatResult").textContent =
+    student.seat;
+
+  document.getElementById("gradeResult").textContent =
+    student.grade;
+
+  document.getElementById("totalText").textContent =
+    `${mainTotal} من ${maxTotal} درجة`;
+
+  document.getElementById("mainTotal").textContent =
+    `المجموع الكلي: ${mainTotal} / ${maxTotal}`;
+
+  document.getElementById("circleText").textContent =
+    percentage.toFixed(2) + "%";
+
+  const circumference = 2 * Math.PI * 80;
+
+  const progress = document.getElementById("circleProgress");
+
+  progress.style.strokeDasharray = circumference;
+  progress.style.strokeDashoffset =
+    circumference * (1 - percentage / 100);
+
+  document.getElementById("status").textContent =
+    passed ? "ناجح - ممتاز" : "راسب";
+
+  document.getElementById("mainSubjects").innerHTML =
+    student.main.map(subject => `
+      <tr>
+        <td>${subject.name}</td>
+        <td>${subject.mark}</td>
+        <td>${subject.max}</td>
+      </tr>
+    `).join("");
+
+  document.getElementById("otherSubjects").innerHTML =
+    student.other.map(subject => `
+      <tr>
+        <td>${subject.name}</td>
+        <td>${subject.mark}</td>
+        <td>${subject.max}</td>
+      </tr>
+    `).join("");
+
+  loading.classList.add("hidden");
+  result.classList.remove("hidden");
+
+  button.disabled = false;
+  button.textContent = "استعلام عن النتيجة";
+  searching = false;
+
+  result.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+</script>
+
+</body>
+</html>
